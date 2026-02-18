@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyone 4 – Unit 1: What a Rainy Day!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#F0F4FF;color:#333;padding-top:52px;}
+
+/* ANIMATED RAIN BACKGROUND */
+@keyframes rainDrop{0%{transform:translateY(-20px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(300px);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-6px)}}
+@keyframes popIn{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sparkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+@keyframes snowfall{0%{transform:translateY(-10px) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(320px) rotate(360deg);opacity:0}}
+@keyframes lightning{0%,90%,100%{opacity:0}95%{opacity:1}}
+@keyframes windBlow{0%{transform:translateX(0)}50%{transform:translateX(8px)}100%{transform:translateX(0)}}
+
+/* NAV */
+.nav-bar{position:fixed;top:0;left:0;right:0;background:#1E3A5F;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;z-index:200;flex-wrap:wrap;}
+.nav-btn{background:white;border:none;border-radius:20px;padding:4px 12px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;transition:all .18s;}
+.nav-btn:hover{background:#64B5F6;transform:scale(1.07);}
+.print-btn{background:#26C6DA;color:white;border:none;border-radius:20px;padding:5px 14px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;}
+
+/* PAGES */
+.page{width:210mm;min-height:297mm;margin:12px auto;background:white;position:relative;overflow:hidden;page-break-after:always;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.13);}
+.page-header{padding:16px 22px 13px;display:flex;align-items:center;gap:12px;position:relative;}
+.page-header h1{font-family:'Fredoka One',cursive;font-size:24px;line-height:1.1;color:white;text-shadow:2px 2px 0 rgba(0,0,0,.15);}
+.header-sub{font-size:10px;font-weight:800;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;}
+.header-icon{font-size:36px;animation:float 3s ease-in-out infinite;}
+.page-num{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:26px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;}
+
+.p1 .page-header{background:linear-gradient(135deg,#1E3A5F,#2980B9);}
+.p1 .page-num{background:#26C6DA;}
+.p2 .page-header{background:linear-gradient(135deg,#6C3483,#1ABC9C);}
+.p2 .page-num{background:#FF6B9D;}
+.p3 .page-header{background:linear-gradient(135deg,#2980B9,#1ABC9C);}
+.p3 .page-num{background:#FF6B35;}
+.p4 .page-header{background:linear-gradient(135deg,#E74C3C,#FF6B9D);}
+.p4 .page-num{background:#FFD93D;color:#333;}
+.p5 .page-header{background:linear-gradient(135deg,#FF6B35,#E74C3C);}
+.p5 .page-num{background:#2ECC71;}
+.p6 .page-header{background:linear-gradient(135deg,#27AE60,#1ABC9C);}
+.p6 .page-num{background:#9B59B6;}
+
+.page-body{padding:13px 20px 16px;}
+
+/* LABELS */
+.lbl{display:inline-flex;align-items:center;gap:5px;font-family:'Fredoka One',cursive;font-size:12px;padding:3px 11px;border-radius:20px;color:white;margin-bottom:7px;}
+.lbl-t{background:#2980B9;} .lbl-s{background:#27AE60;} .lbl-g{background:#E74C3C;} .lbl-v{background:#6C3483;} .lbl-l{background:#FF6B9D;} .lbl-o{background:#FF6B35;}
+
+/* VOCAB CARDS */
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
+.vcard{border-radius:13px;padding:9px 7px;text-align:center;border:3px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;}
+.vcard:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(0,0,0,.15);}
+.vcard .em{font-size:34px;display:block;margin-bottom:3px;}
+.vcard .ph{font-size:10px;font-weight:800;line-height:1.3;}
+
+/* BUBBLES */
+.bubble{position:relative;border-radius:16px;padding:6px 12px;font-weight:700;font-size:12px;display:inline-block;margin:3px;}
+.by{background:#FFD93D;color:#333;} .bb{background:#2980B9;color:white;} .bp{background:#FF6B9D;color:white;} .bo{background:#FF6B35;color:white;} .bg{background:#27AE60;color:white;} .bc{background:#26C6DA;color:white;}
+
+/* EXERCISE BOX */
+.exbox{border-radius:13px;padding:11px 13px;margin-bottom:10px;}
+
+/* DRAG / DROP */
+.drag-item{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;cursor:grab;user-select:none;border:2.5px solid rgba(0,0,0,.1);transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,.1);}
+.drag-item:active{cursor:grabbing;transform:scale(1.05);}
+.drag-item.dragging{opacity:.5;}
+.drop-zone{border:3px dashed #ccc;border-radius:12px;padding:7px 10px;min-height:40px;min-width:110px;display:inline-flex;align-items:center;justify-content:center;transition:all .2s;background:rgba(255,255,255,.6);font-size:11px;color:#aaa;font-weight:700;}
+.drop-zone.drag-over{border-color:#2980B9;background:#E3F2FD;transform:scale(1.03);}
+.drop-zone.filled{border-color:#27AE60;background:#E8F5E9;color:#333;}
+.drop-zone.correct{border-color:#27AE60;background:#C8E6C9!important;animation:popIn .3s;}
+.drop-zone.wrong{border-color:#E74C3C;background:#FFCDD2!important;animation:shake .3s;}
+
+/* FILL BLANK */
+.blank-input{display:inline-block;width:90px;border:none;border-bottom:3px solid #6C3483;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;text-align:center;outline:none;padding:1px 3px;color:#333;}
+.blank-input.correct{border-bottom-color:#27AE60;background:#E8F5E9;border-radius:6px 6px 0 0;}
+.blank-input.wrong{border-bottom-color:#E74C3C;background:#FFEBEE;border-radius:6px 6px 0 0;}
+
+/* BUTTONS */
+.btn{border:none;border-radius:22px;padding:7px 18px;font-family:'Fredoka One',cursive;font-size:13px;cursor:pointer;transition:all .18s;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.2);}
+.btn:active{transform:translateY(0);}
+.btn-blue{background:#2980B9;color:white;} .btn-green{background:#27AE60;color:white;} .btn-orange{background:#FF6B35;color:white;} .btn-purple{background:#6C3483;color:white;} .btn-red{background:#E74C3C;color:white;} .btn-yellow{background:#FFD93D;color:#333;} .btn-cyan{background:#26C6DA;color:white;}
+.btn-sm{padding:4px 12px;font-size:11px;}
+.speak-btn{background:transparent;border:none;cursor:pointer;font-size:20px;transition:transform .15s;padding:2px;}
+.speak-btn:hover{transform:scale(1.25);}
+
+/* FEEDBACK */
+.feedback{font-family:'Fredoka One',cursive;font-size:14px;text-align:center;min-height:22px;margin-top:6px;transition:all .3s;}
+
+/* SCORE BADGE */
+.score-badge{background:linear-gradient(135deg,#6C3483,#2980B9);color:white;border-radius:20px;padding:3px 12px;font-family:'Fredoka One',cursive;font-size:12px;}
+
+/* WORD BANK */
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;background:white;border:3px dashed #6C3483;border-radius:11px;padding:7px 11px;margin-bottom:9px;}
+
+/* STAR RATE */
+.star{font-size:22px;cursor:pointer;transition:transform .2s;display:inline-block;}
+.star:hover{transform:scale(1.3);}
+
+/* DRAW CANVAS */
+.draw-canvas{border:2.5px dashed #ccc;border-radius:11px;cursor:crosshair;display:block;}
+.draw-controls{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;align-items:center;}
+.color-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .18s;}
+.color-dot:hover,.color-dot.active-color{transform:scale(1.2);border-color:#333;}
+
+/* MATCH CLICK */
+.match-pic-btn{width:60px;height:60px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;border:3px solid transparent;transition:all .2s;user-select:none;}
+.match-pic-btn:hover{transform:scale(1.08);}
+.match-pic-btn.selected-match{border-color:#6C3483;box-shadow:0 0 0 3px #6C3483;}
+.match-pic-btn.matched{border-color:#27AE60;background:#E8F5E9!important;}
+.match-text-btn{background:white;border:2.5px solid #ddd;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;user-select:none;}
+.match-text-btn:hover{border-color:#2980B9;background:#E3F2FD;}
+.match-text-btn.selected-match-t{border-color:#6C3483;background:#F3E5F5;}
+.match-text-btn.matched-t{border-color:#27AE60;background:#C8E6C9;}
+.match-text-btn.wrong-match{border-color:#E74C3C;background:#FFCDD2;animation:shake .3s;}
+
+/* CIRCLE GAME */
+.cg-item{border-radius:11px;padding:7px 5px;text-align:center;cursor:pointer;transition:all .2s;border:3px solid transparent;user-select:none;}
+.cg-item:hover{transform:scale(1.04);}
+.cg-item.circled{border-color:#E74C3C;background:#FFEBEE;}
+.cg-item.circle-correct{border-color:#27AE60;background:#C8E6C9;}
+.cg-item.circle-wrong{border-color:#E74C3C;background:#FFCDD2;animation:shake .3s;}
+
+/* SHOULD/SHOULDN'T */
+.should-card{border-radius:13px;padding:10px;text-align:center;border:3px solid transparent;cursor:pointer;transition:all .25s;user-select:none;}
+.should-card:hover{transform:scale(1.04);}
+.should-card.should-yes{background:#E8F5E9!important;border-color:#27AE60!important;}
+.should-card.should-no{background:#FFCDD2!important;border-color:#E74C3C!important;}
+.should-card.correct-ans{animation:popIn .3s;border-width:4px!important;}
+.should-card.wrong-ans{animation:shake .3s;}
+
+/* WEATHER WIDGET */
+.wx-scene{position:relative;border-radius:15px;overflow:hidden;height:80px;display:flex;align-items:center;justify-content:center;}
+.wx-rain-drop{position:absolute;width:2px;background:rgba(100,181,246,.8);border-radius:2px;animation:rainDrop linear infinite;}
+.wx-snow{position:absolute;font-size:12px;animation:snowfall linear infinite;}
+.wx-lightning{position:absolute;font-size:30px;animation:lightning 3s ease-in-out infinite;}
+
+/* INTONATION BOX */
+.inton-bubble{border-radius:14px;padding:8px 14px;margin:4px;font-weight:800;font-size:13px;display:inline-block;cursor:pointer;transition:all .2s;border:2.5px solid transparent;}
+.inton-bubble:hover{transform:scale(1.06);}
+
+/* CONVERSATION CARD */
+.conv-card{background:#F8F9FF;border:2.5px solid #CBD5E0;border-radius:14px;padding:10px 12px;margin-bottom:8px;}
+.msg-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;}
+.msg-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.msg-bubble{border-radius:14px;padding:5px 10px;font-size:11px;font-weight:700;max-width:200px;}
+.msg-left .msg-bubble{background:#E3F2FD;color:#1565C0;}
+.msg-right{flex-direction:row-reverse;}
+.msg-right .msg-bubble{background:#E8F5E9;color:#1B5E20;}
+
+@media print{body{background:white;padding-top:0;}.page{box-shadow:none;margin:0;border-radius:0;}.no-print{display:none!important;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-bar no-print">
+  <a href="#p1"><button class="nav-btn">🌧️ P1</button></a>
+  <a href="#p2"><button class="nav-btn">🎤 P2</button></a>
+  <a href="#p3"><button class="nav-btn">🌤️ P3</button></a>
+  <a href="#p4"><button class="nav-btn">💬 P4</button></a>
+  <a href="#p5"><button class="nav-btn">⚡ P5</button></a>
+  <a href="#p6"><button class="nav-btn">✅ P6</button></a>
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1 — VOCABULARY: WEATHER EXPRESSIONS
+══════════════════════════════════════════════════════════ -->
+<div class="page p1" id="p1">
+  <div class="page-header">
+    <span class="header-icon">🌧️</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>What a Rainy Day! ☔</h1></div>
+    <div class="page-num">1</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-v">📚 Section 1 · Weather Expressions</div>
+
+    <!-- VOCAB GRID -->
+    <div class="vocab-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="vcard" style="background:#E3F2FD;border-color:#2980B9;" onclick="speak('Look! It\'s raining cats and dogs!')">
+        <span class="em">🐱🐶💦</span>
+        <div class="ph" style="color:#1565C0;">Raining cats and dogs!</div>
+        <div class="bubble bc" style="font-size:9px;margin-top:3px;">It's pouring!</div>
+      </div>
+      <div class="vcard" style="background:#E8EAF6;border-color:#5C6BC0;" onclick="speak('It\'s snowing!')">
+        <span class="em">❄️🌨️</span>
+        <div class="ph" style="color:#3949AB;">It's snowing!</div>
+        <div class="bubble bb" style="font-size:9px;margin-top:3px;">Brrr! So cold!</div>
+      </div>
+      <div class="vcard" style="background:#E0F7FA;border-color:#26C6DA;" onclick="speak('Let\'s build a snowman!')">
+        <span class="em">⛄🎿</span>
+        <div class="ph" style="color:#00838F;">Build a snowman!</div>
+        <div class="bubble bc" style="font-size:9px;margin-top:3px;">Fun! 🎉</div>
+      </div>
+      <div class="vcard" style="background:#FFF9C4;border-color:#F9A825;" onclick="speak('Rain or shine, we have fun!')">
+        <span class="em">🌦️☀️</span>
+        <div class="ph" style="color:#E65100;">Rain or shine!</div>
+        <div class="bubble by" style="font-size:9px;margin-top:3px;">Always fun! 😄</div>
+      </div>
+      <div class="vcard" style="background:#ECEFF1;border-color:#90A4AE;" onclick="speak('What a foggy day!')">
+        <span class="em">🌫️😶</span>
+        <div class="ph" style="color:#546E7A;">Foggy day!</div>
+        <div class="bubble bb" style="font-size:9px;margin-top:3px;">Can't see! 😶‍🌫️</div>
+      </div>
+      <div class="vcard" style="background:#FCE4EC;border-color:#E74C3C;" onclick="speak('There\'s a storm coming!')">
+        <span class="em">⛈️🌩️</span>
+        <div class="ph" style="color:#B71C1C;">Storm coming!</div>
+        <div class="bubble bo" style="font-size:9px;margin-top:3px;">Stay inside! 😱</div>
+      </div>
+      <div class="vcard" style="background:#E8F5E9;border-color:#27AE60;" onclick="speak('Let\'s go jogging!')">
+        <span class="em">🏃‍♂️💨</span>
+        <div class="ph" style="color:#1B5E20;">Go jogging!</div>
+        <div class="bubble bg" style="font-size:9px;margin-top:3px;">Fast! 💪</div>
+      </div>
+      <div class="vcard" style="background:#FFF3E0;border-color:#FF6B35;" onclick="speak('Run! It\'s starting to rain!')">
+        <span class="em">🏃‍♀️💦</span>
+        <div class="ph" style="color:#BF360C;">Run!</div>
+        <div class="bubble bo" style="font-size:9px;margin-top:3px;">Hurry up! 🙀</div>
+      </div>
+      <div class="vcard" style="background:#E8EAF6;border-color:#7986CB;" onclick="speak('Let\'s go home! It\'s raining!')">
+        <span class="em">🏠🌧️</span>
+        <div class="ph" style="color:#3949AB;">Go home!</div>
+        <div class="bubble bb" style="font-size:9px;margin-top:3px;">Quick! 🏃</div>
+      </div>
+    </div>
+    <div style="font-size:9px;color:#aaa;text-align:center;margin-bottom:10px;">👆 Tap any card to hear the phrase!</div>
+
+    <!-- STICKER STRIP -->
+    <div style="display:flex;gap:7px;align-items:center;margin-bottom:10px;background:#E3F2FD;border-radius:11px;padding:7px 11px;flex-wrap:wrap;">
+      <span style="font-size:10px;font-weight:800;color:#1565C0;">🌈 Weather stickers:</span>
+      <span style="font-size:22px;">🌧️</span><span style="font-size:22px;">❄️</span><span style="font-size:22px;">⛈️</span><span style="font-size:22px;">🌤️</span><span style="font-size:22px;">🌫️</span><span style="font-size:22px;">☀️</span><span style="font-size:22px;">🌬️</span><span style="font-size:22px;">⛄</span>
+    </div>
+
+    <!-- EXERCISE 1: MATCH IT -->
+    <div class="exbox" style="background:#E3F2FD;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">✅ Match the expression! 🖱️ Click emoji → then click the phrase</div>
+        <div><span class="score-badge">Score: <span id="p1MatchScore">0</span>/5</span></div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <!-- Pictures col -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="match-pic-btn" style="background:#E3F2FD;" data-id="m1" onclick="matchPic(this)">🐱🐶</div>
+          <div class="match-pic-btn" style="background:#E8EAF6;" data-id="m2" onclick="matchPic(this)">❄️</div>
+          <div class="match-pic-btn" style="background:#ECEFF1;" data-id="m3" onclick="matchPic(this)">🌫️</div>
+          <div class="match-pic-btn" style="background:#FCE4EC;" data-id="m4" onclick="matchPic(this)">⛈️</div>
+          <div class="match-pic-btn" style="background:#FFF9C4;" data-id="m5" onclick="matchPic(this)">☀️🌧️</div>
+        </div>
+        <!-- Texts col -->
+        <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+          <div class="match-text-btn" data-id="m4" onclick="matchTxt(this)">⛈️ There's a storm!</div>
+          <div class="match-text-btn" data-id="m1" onclick="matchTxt(this)">🐱🐶 Raining cats and dogs!</div>
+          <div class="match-text-btn" data-id="m5" onclick="matchTxt(this)">☀️ Rain or shine!</div>
+          <div class="match-text-btn" data-id="m2" onclick="matchTxt(this)">❄️ It's snowing!</div>
+          <div class="match-text-btn" data-id="m3" onclick="matchTxt(this)">🌫️ It's a foggy day!</div>
+        </div>
+      </div>
+      <div id="p1MatchFB" class="feedback"></div>
+      <div style="margin-top:6px;"><button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetMatch1()">↺ Reset</button></div>
+    </div>
+
+    <!-- ANIMATED WEATHER SCENE -->
+    <div style="background:#1E3A5F;border-radius:13px;padding:10px 12px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:12px;color:white;margin-bottom:6px;">🎬 Choose a Weather Scene!</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="btn btn-sm btn-cyan" onclick="showScene('rain')">🌧️ Rain</button>
+        <button class="btn btn-sm" style="background:#E8EAF6;color:#3949AB;" onclick="showScene('snow')">❄️ Snow</button>
+        <button class="btn btn-sm btn-orange" onclick="showScene('storm')">⛈️ Storm</button>
+        <button class="btn btn-sm btn-yellow" onclick="showScene('sun')">☀️ Sunny</button>
+        <button class="btn btn-sm" style="background:#90A4AE;color:white;" onclick="showScene('fog')">🌫️ Fog</button>
+      </div>
+      <div id="weatherScene" class="wx-scene" style="background:linear-gradient(180deg,#1E3A5F,#2980B9);height:70px;border-radius:11px;">
+        <span style="font-size:36px;animation:bounce 2s ease-in-out infinite;">🌧️</span>
+        <span style="font-size:24px;margin-left:10px;color:white;font-family:'Fredoka One',cursive;">It's raining cats and dogs! 🐱🐶</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2 — INTONATION: DIFFERENT WAYS TO SAY THE SAME THING
+══════════════════════════════════════════════════════════ -->
+<div class="page p2" id="p2">
+  <div class="page-header">
+    <span class="header-icon">🎤</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>Say It Different Ways! 🎵</h1></div>
+    <div class="page-num">2</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-v">🎵 Section 2 · Intonation & Expression</div>
+
+    <div style="background:#F3E5F5;border-radius:13px;padding:10px 12px;margin-bottom:10px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#6C3483;margin-bottom:8px;">😮 Look! It's raining! — Say it 5 different ways:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+        <div class="inton-bubble" style="background:#FFD93D;color:#333;border-color:#F9A825;" onclick="speak('Oh wow! It is raining! How exciting!',0.9)">😲 Excited<br><small>OH WOW! It's raining!</small></div>
+        <div class="inton-bubble" style="background:#FFCDD2;color:#C62828;border-color:#E74C3C;" onclick="speak('Oh no... it is raining again. I am so sad.',0.8)">😢 Sad<br><small>Oh no… it's raining…</small></div>
+        <div class="inton-bubble" style="background:#E8F5E9;color:#1B5E20;border-color:#27AE60;" onclick="speak('It is raining. That is fine. I have my umbrella.',1.0)">😐 Calm<br><small>It's raining. That's fine.</small></div>
+        <div class="inton-bubble" style="background:#E3F2FD;color:#1565C0;border-color:#2980B9;" onclick="speak('WHOA! Is that RAIN?! Amazing!',1.1)">🤩 Surprised<br><small>WHOA! Is that RAIN?!</small></div>
+        <div class="inton-bubble" style="background:#FBE9E7;color:#BF360C;border-color:#FF6B35;" onclick="speak('Ughhh, it is raining AGAIN. I hate this weather!',0.85)">😤 Annoyed<br><small>Ugh, it's raining AGAIN?!</small></div>
+      </div>
+      <div style="font-size:9px;color:#888;text-align:center;margin-top:6px;">👆 Click each bubble to hear the expression!</div>
+    </div>
+
+    <!-- MORE PHRASES -->
+    <div style="background:#E8F5E9;border-radius:13px;padding:10px 12px;margin-bottom:10px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#1B5E20;margin-bottom:8px;">💬 Say the SAME thing — different words!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:10px;font-weight:800;color:#1565C0;margin-bottom:5px;">☔ Heavy rain:</div>
+          <div onclick="speak('It is raining heavily!')" style="cursor:pointer;" class="bubble bb">It's raining heavily!</div><br>
+          <div onclick="speak('It is pouring!')" style="cursor:pointer;" class="bubble bc">It's pouring!</div><br>
+          <div onclick="speak('It is raining cats and dogs!')" style="cursor:pointer;" class="bubble bb">Raining cats &amp; dogs!</div><br>
+          <div onclick="speak('What a downpour!')" style="cursor:pointer;" class="bubble bc">What a downpour!</div>
+        </div>
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:10px;font-weight:800;color:#E65100;margin-bottom:5px;">❄️ Cold weather:</div>
+          <div onclick="speak('It is freezing cold!')" style="cursor:pointer;" class="bubble bo">It's freezing cold!</div><br>
+          <div onclick="speak('Brrr! It is so cold!')" style="cursor:pointer;" class="bubble by" >Brrr! It's so cold!</div><br>
+          <div onclick="speak('I am so cold! I need a coat!')" style="cursor:pointer;" class="bubble bo">I need a coat!</div><br>
+          <div onclick="speak('What a cold day!')" style="cursor:pointer;" class="bubble by" >What a cold day!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTONATION DRILL -->
+    <div class="exbox" style="background:#FFF9C4;">
+      <div class="lbl lbl-s" style="margin-bottom:8px;">🎙️ Intonation Drill — Listen & Choose!</div>
+      <div style="font-size:11px;font-weight:700;color:#333;margin-bottom:8px;">How is this person saying "It's raining!"? Choose the feeling! 🎭</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="intonDrill">
+        <div style="background:white;border-radius:11px;padding:9px;">
+          <div style="text-align:center;font-size:10px;font-weight:800;color:#666;margin-bottom:5px;">Sentence 1:</div>
+          <button class="btn btn-cyan btn-sm" style="width:100%;margin-bottom:5px;" onclick="playIntonation(1)">▶️ Listen</button>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-sm" style="background:#FCE4EC;color:#C62828;" onclick="checkInton(this,'sad',1)">😢 Sad</button>
+            <button class="btn btn-sm" style="background:#FFF9C4;color:#E65100;" onclick="checkInton(this,'excited',1)">😲 Excited</button>
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkInton(this,'calm',1)">😐 Calm</button>
+            <button class="btn btn-sm" style="background:#FBE9E7;color:#BF360C;" onclick="checkInton(this,'annoyed',1)">😤 Annoyed</button>
+          </div>
+          <div id="inton1Fb" class="feedback" style="font-size:12px;min-height:18px;"></div>
+        </div>
+        <div style="background:white;border-radius:11px;padding:9px;">
+          <div style="text-align:center;font-size:10px;font-weight:800;color:#666;margin-bottom:5px;">Sentence 2:</div>
+          <button class="btn btn-cyan btn-sm" style="width:100%;margin-bottom:5px;" onclick="playIntonation(2)">▶️ Listen</button>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-sm" style="background:#FCE4EC;color:#C62828;" onclick="checkInton(this,'sad',2)">😢 Sad</button>
+            <button class="btn btn-sm" style="background:#FFF9C4;color:#E65100;" onclick="checkInton(this,'excited',2)">😲 Excited</button>
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkInton(this,'calm',2)">😐 Calm</button>
+            <button class="btn btn-sm" style="background:#FBE9E7;color:#BF360C;" onclick="checkInton(this,'annoyed',2)">😤 Annoyed</button>
+          </div>
+          <div id="inton2Fb" class="feedback" style="font-size:12px;min-height:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRACTICE TOGETHER -->
+    <div style="background:linear-gradient(135deg,#6C3483,#2980B9);border-radius:13px;padding:10px 14px;color:white;">
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;margin-bottom:6px;">👥 Say it with your partner!</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;">
+          Person A: <span style="color:#FFD93D;">"What a rainy day!"</span><br>
+          Person B: <span style="color:#A5D6A7;">"I know! It's raining cats and dogs!"</span>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;">
+          Person A: <span style="color:#FFD93D;">"Is it cold outside?"</span><br>
+          Person B: <span style="color:#A5D6A7;">"Yes! It's freezing! Brrrr! 🥶"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 3 — WEATHER CONDITIONS VOCABULARY
+══════════════════════════════════════════════════════════ -->
+<div class="page p3" id="p3">
+  <div class="page-header">
+    <span class="header-icon">🌤️</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>Weather Conditions 🌡️</h1></div>
+    <div class="page-num">3</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-t">🌈 Section 3 · Weather Vocabulary</div>
+
+    <!-- WEATHER CARDS -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;" id="weatherCards">
+      <div class="cg-item" style="background:#E3F2FD;border-color:#2980B9;" data-correct="true" onclick="circleWeather(this,'rainy')" title="rainy">
+        <span style="font-size:26px;">🌧️</span>
+        <div style="font-size:10px;font-weight:800;color:#1565C0;">rainy</div>
+        <div style="font-size:8px;color:#888;">wet 💧</div>
+      </div>
+      <div class="cg-item" style="background:#FFF9C4;border-color:#F9A825;" data-correct="true" onclick="circleWeather(this,'sunny')" title="sunny">
+        <span style="font-size:26px;">☀️</span>
+        <div style="font-size:10px;font-weight:800;color:#E65100;">sunny</div>
+        <div style="font-size:8px;color:#888;">bright ✨</div>
+      </div>
+      <div class="cg-item" style="background:#ECEFF1;border-color:#90A4AE;" data-correct="true" onclick="circleWeather(this,'foggy')" title="foggy">
+        <span style="font-size:26px;">🌫️</span>
+        <div style="font-size:10px;font-weight:800;color:#546E7A;">foggy</div>
+        <div style="font-size:8px;color:#888;">can't see 👀</div>
+      </div>
+      <div class="cg-item" style="background:#E8EAF6;border-color:#5C6BC0;" data-correct="true" onclick="circleWeather(this,'snowy')" title="snowy">
+        <span style="font-size:26px;">❄️</span>
+        <div style="font-size:10px;font-weight:800;color:#3949AB;">snowy</div>
+        <div style="font-size:8px;color:#888;">white ⬜</div>
+      </div>
+      <div class="cg-item" style="background:#FCE4EC;border-color:#E74C3C;" data-correct="true" onclick="circleWeather(this,'stormy')" title="stormy">
+        <span style="font-size:26px;">⛈️</span>
+        <div style="font-size:10px;font-weight:800;color:#B71C1C;">stormy</div>
+        <div style="font-size:8px;color:#888;">thunder 💥</div>
+      </div>
+      <div class="cg-item" style="background:#E8F5E9;border-color:#27AE60;" data-correct="true" onclick="circleWeather(this,'windy')" title="windy">
+        <span style="font-size:26px;">🌬️</span>
+        <div style="font-size:10px;font-weight:800;color:#1B5E20;">windy</div>
+        <div style="font-size:8px;color:#888;">breezy 🍃</div>
+      </div>
+      <div class="cg-item" style="background:#CFD8DC;border-color:#607D8B;" data-correct="true" onclick="circleWeather(this,'cloudy')" title="cloudy">
+        <span style="font-size:26px;">☁️</span>
+        <div style="font-size:10px;font-weight:800;color:#37474F;">cloudy</div>
+        <div style="font-size:8px;color:#888;">grey 🔘</div>
+      </div>
+      <div class="cg-item" style="background:#FFCDD2;border-color:#E57373;" data-correct="true" onclick="circleWeather(this,'hot')" title="hot">
+        <span style="font-size:26px;">🥵</span>
+        <div style="font-size:10px;font-weight:800;color:#C62828;">hot</div>
+        <div style="font-size:8px;color:#888;">burning 🔥</div>
+      </div>
+      <div class="cg-item" style="background:#FFF3E0;border-color:#FF6B35;" data-correct="true" onclick="circleWeather(this,'warm')" title="warm">
+        <span style="font-size:26px;">😊🌡️</span>
+        <div style="font-size:10px;font-weight:800;color:#BF360C;">warm</div>
+        <div style="font-size:8px;color:#888;">nice 🌸</div>
+      </div>
+      <div class="cg-item" style="background:#E0F7FA;border-color:#26C6DA;" data-correct="true" onclick="circleWeather(this,'cold')" title="cold">
+        <span style="font-size:26px;">🥶</span>
+        <div style="font-size:10px;font-weight:800;color:#00838F;">cold</div>
+        <div style="font-size:8px;color:#888;">freezing 🧊</div>
+      </div>
+      <!-- Temperature -->
+      <div class="cg-item" style="background:#FFF9C4;border-color:#FFD93D;grid-column:span 2;" onclick="speak('The temperature is very high today!')">
+        <span style="font-size:22px;">🌡️</span>
+        <div style="font-size:10px;font-weight:800;color:#E65100;">Temperature!</div>
+        <div style="font-size:8px;color:#666;">High 🔴 Low 🔵</div>
+      </div>
+    </div>
+
+    <!-- CIRCLE EXERCISE -->
+    <div class="exbox" style="background:#E0F7FA;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+        <div class="lbl lbl-t" style="margin:0;">👆 Look, Read and Circle!</div>
+        <span class="score-badge">Score: <span id="circleScore">0</span>/5</span>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#1565C0;margin-bottom:7px;">Circle ⭕ the correct weather word for each picture:</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;" id="circleGame">
+        <div style="text-align:center;background:white;border-radius:10px;padding:6px;">
+          <div style="font-size:24px;">☀️</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <button class="btn btn-sm" style="font-size:9px;background:#FFF9C4;color:#333;padding:2px 5px;" onclick="checkCircle(this,'sunny',0,'right')">sunny</button>
+            <button class="btn btn-sm" style="font-size:9px;background:#E3F2FD;color:#333;padding:2px 5px;" onclick="checkCircle(this,'rainy',0,'wrong')">rainy</button>
+          </div>
+        </div>
+        <div style="text-align:center;background:white;border-radius:10px;padding:6px;">
+          <div style="font-size:24px;">⛈️</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <button class="btn btn-sm" style="font-size:9px;background:#E8F5E9;color:#333;padding:2px 5px;" onclick="checkCircle(this,'windy',1,'wrong')">windy</button>
+            <button class="btn btn-sm" style="font-size:9px;background:#FCE4EC;color:#333;padding:2px 5px;" onclick="checkCircle(this,'stormy',1,'right')">stormy</button>
+          </div>
+        </div>
+        <div style="text-align:center;background:white;border-radius:10px;padding:6px;">
+          <div style="font-size:24px;">❄️</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <button class="btn btn-sm" style="font-size:9px;background:#E8EAF6;color:#333;padding:2px 5px;" onclick="checkCircle(this,'snowy',2,'right')">snowy</button>
+            <button class="btn btn-sm" style="font-size:9px;background:#FFF9C4;color:#333;padding:2px 5px;" onclick="checkCircle(this,'hot',2,'wrong')">hot</button>
+          </div>
+        </div>
+        <div style="text-align:center;background:white;border-radius:10px;padding:6px;">
+          <div style="font-size:24px;">🌫️</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <button class="btn btn-sm" style="font-size:9px;background:#E3F2FD;color:#333;padding:2px 5px;" onclick="checkCircle(this,'cloudy',3,'wrong')">cloudy</button>
+            <button class="btn btn-sm" style="font-size:9px;background:#ECEFF1;color:#333;padding:2px 5px;" onclick="checkCircle(this,'foggy',3,'right')">foggy</button>
+          </div>
+        </div>
+        <div style="text-align:center;background:white;border-radius:10px;padding:6px;">
+          <div style="font-size:24px;">🥵</div>
+          <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+            <button class="btn btn-sm" style="font-size:9px;background:#FFCDD2;color:#333;padding:2px 5px;" onclick="checkCircle(this,'hot',4,'right')">hot</button>
+            <button class="btn btn-sm" style="font-size:9px;background:#E0F7FA;color:#333;padding:2px 5px;" onclick="checkCircle(this,'cold',4,'wrong')">cold</button>
+          </div>
+        </div>
+      </div>
+      <div id="circleFb" class="feedback" style="margin-top:6px;"></div>
+      <div style="margin-top:6px;"><button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetCircle()">↺ Reset</button></div>
+    </div>
+
+    <!-- THERMOMETER -->
+    <div style="background:linear-gradient(135deg,#1E3A5F,#2980B9);border-radius:13px;padding:10px 14px;display:flex;gap:12px;align-items:center;">
+      <div style="text-align:center;color:white;">
+        <div style="font-size:30px;">🌡️</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:11px;">Temperature</div>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <div style="background:#E74C3C;border-radius:9px;padding:5px;text-align:center;color:white;font-weight:800;font-size:10px;">🔥 HOT<br>above 30°C</div>
+        <div style="background:#FF6B35;border-radius:9px;padding:5px;text-align:center;color:white;font-weight:800;font-size:10px;">😊 WARM<br>20–29°C</div>
+        <div style="background:#26C6DA;border-radius:9px;padding:5px;text-align:center;color:white;font-weight:800;font-size:10px;">🥶 COLD<br>below 10°C</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 4 — READ & MATCH / DRAW & COLOR
+══════════════════════════════════════════════════════════ -->
+<div class="page p4" id="p4">
+  <div class="page-header">
+    <span class="header-icon">💬</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>Read, Match & Draw! ✏️</h1></div>
+    <div class="page-num">4</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-l">💬 Section 4 · Conversations & Drawing</div>
+
+    <!-- TEXT CONVERSATIONS -->
+    <div style="background:#E3F2FD;border-radius:13px;padding:10px 12px;margin-bottom:10px;">
+      <div class="lbl lbl-t" style="margin-bottom:8px;">📱 Read the messages and answer!</div>
+
+      <!-- Conversation 1 -->
+      <div class="conv-card">
+        <div style="font-size:10px;font-weight:800;color:#666;margin-bottom:6px;">Conversation 1 📲</div>
+        <div class="msg-row msg-left">
+          <div class="msg-avatar" style="background:#E3F2FD;">👧</div>
+          <div class="msg-bubble">Hey! What's the weather like there? 🌤️</div>
+        </div>
+        <div class="msg-row msg-right">
+          <div class="msg-avatar" style="background:#E8F5E9;">👦</div>
+          <div class="msg-bubble">It's raining cats and dogs! ☔ And it's really cold too! 🥶</div>
+        </div>
+        <div style="background:#FFF9C4;border-radius:9px;padding:6px 9px;margin-top:5px;">
+          <div style="font-size:10px;font-weight:800;color:#E65100;margin-bottom:4px;">❓ Answer:</div>
+          <div style="font-size:10px;font-weight:700;color:#333;margin-bottom:4px;">1. What is the weather like? It is <input class="blank-input" id="conv1a" style="width:80px;" placeholder="..."> and <input class="blank-input" id="conv1b" style="width:60px;" placeholder="..."></div>
+          <button class="btn btn-sm btn-blue" onclick="checkConv1()">✔ Check</button>
+          <span id="conv1Fb" style="font-size:11px;font-weight:700;margin-left:6px;"></span>
+        </div>
+      </div>
+
+      <!-- Conversation 2 -->
+      <div class="conv-card">
+        <div style="font-size:10px;font-weight:800;color:#666;margin-bottom:6px;">Conversation 2 📲</div>
+        <div class="msg-row msg-left">
+          <div class="msg-avatar" style="background:#FCE4EC;">👩</div>
+          <div class="msg-bubble">Good morning! Should we go to the park today? 🌳</div>
+        </div>
+        <div class="msg-row msg-right">
+          <div class="msg-avatar" style="background:#FFF9C4;">👨</div>
+          <div class="msg-bubble">No! It's stormy and windy outside! ⛈️🌬️ Stay home!</div>
+        </div>
+        <div style="background:#FFF9C4;border-radius:9px;padding:6px 9px;margin-top:5px;">
+          <div style="font-size:10px;font-weight:800;color:#E65100;margin-bottom:4px;">❓ Answer: True ✅ or False ❌</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="font-size:10px;font-weight:700;">They go to the park:</div>
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;padding:2px 9px;" onclick="checkTF(this,'false','tf1')">✅ True</button>
+            <button class="btn btn-sm" style="background:#FCE4EC;color:#C62828;padding:2px 9px;" onclick="checkTF(this,'false','tf1')" data-correct="true">❌ False</button>
+          </div>
+          <div id="tf1" style="font-size:11px;font-weight:700;margin-top:3px;"></div>
+        </div>
+      </div>
+
+      <!-- Conversation 3 -->
+      <div class="conv-card">
+        <div style="font-size:10px;font-weight:800;color:#666;margin-bottom:6px;">Conversation 3 📲</div>
+        <div class="msg-row msg-left">
+          <div class="msg-avatar" style="background:#E8F5E9;">🧒</div>
+          <div class="msg-bubble">Mom, it's snowing! Can I build a snowman? ⛄</div>
+        </div>
+        <div class="msg-row msg-right">
+          <div class="msg-avatar" style="background:#E3F2FD;">👩</div>
+          <div class="msg-bubble">Yes! But wear your warm coat! 🧥 And your gloves! 🧤</div>
+        </div>
+        <div style="background:#FFF9C4;border-radius:9px;padding:6px 9px;margin-top:5px;">
+          <div style="font-size:10px;font-weight:800;color:#E65100;margin-bottom:4px;">❓ What does the child want to do?</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-sm" style="background:#E8EAF6;color:#3949AB;font-size:9px;" onclick="checkMCQ(this,'a','mcq1')">a) Play inside 🎮</button>
+            <button class="btn btn-sm" style="background:#E0F7FA;color:#00838F;font-size:9px;" onclick="checkMCQ(this,'b','mcq1')" data-correct="true">b) Build a snowman ⛄</button>
+            <button class="btn btn-sm" style="background:#FFF9C4;color:#E65100;font-size:9px;" onclick="checkMCQ(this,'c','mcq1')">c) Go jogging 🏃</button>
+          </div>
+          <div id="mcq1" style="font-size:11px;font-weight:700;margin-top:3px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAW, COLOR & SAY -->
+    <div style="background:#FFF9C4;border-radius:13px;padding:10px 12px;">
+      <div class="lbl lbl-s" style="margin-bottom:7px;">🎨 Draw, Color & Say!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:white;border-radius:11px;padding:8px;border:3px dashed #2980B9;">
+          <div style="font-size:10px;font-weight:800;color:#1565C0;margin-bottom:4px;">Draw: ☁️ cloudy but warm day</div>
+          <canvas id="drawCanvas1" class="draw-canvas" width="220" height="70" style="width:100%;"></canvas>
+          <div class="draw-controls">
+            <button class="btn btn-sm" style="background:#E74C3C;color:white;font-size:9px;" onclick="clearDraw(1)">🗑</button>
+            <div class="color-dot active-color" id="cd1_black" style="background:#333;" data-canvas="1" data-color="#333" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#26C6DA;" data-canvas="1" data-color="#26C6DA" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#FF6B35;" data-canvas="1" data-color="#FF6B35" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#FFD93D;" data-canvas="1" data-color="#FFD93D" onclick="setDrawColor(this)"></div>
+          </div>
+          <div style="margin-top:5px;"><button class="btn btn-sm btn-cyan" onclick="speak('It is a cloudy but warm day!')">🔊 Say it!</button></div>
+        </div>
+        <div style="background:white;border-radius:11px;padding:8px;border:3px dashed #E74C3C;">
+          <div style="font-size:10px;font-weight:800;color:#B71C1C;margin-bottom:4px;">Draw: ⛈️ cold and stormy day</div>
+          <canvas id="drawCanvas2" class="draw-canvas" width="220" height="70" style="width:100%;"></canvas>
+          <div class="draw-controls">
+            <button class="btn btn-sm" style="background:#E74C3C;color:white;font-size:9px;" onclick="clearDraw(2)">🗑</button>
+            <div class="color-dot active-color" id="cd2_black" style="background:#333;" data-canvas="2" data-color="#333" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#2980B9;" data-canvas="2" data-color="#2980B9" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#5C6BC0;" data-canvas="2" data-color="#5C6BC0" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#90A4AE;" data-canvas="2" data-color="#90A4AE" onclick="setDrawColor(this)"></div>
+          </div>
+          <div style="margin-top:5px;"><button class="btn btn-sm btn-red" onclick="speak('It is a cold and stormy day!')">🔊 Say it!</button></div>
+        </div>
+        <div style="background:white;border-radius:11px;padding:8px;border:3px dashed #27AE60;">
+          <div style="font-size:10px;font-weight:800;color:#1B5E20;margin-bottom:4px;">Draw: ☀️ hot and sunny day</div>
+          <canvas id="drawCanvas3" class="draw-canvas" width="220" height="70" style="width:100%;"></canvas>
+          <div class="draw-controls">
+            <button class="btn btn-sm" style="background:#E74C3C;color:white;font-size:9px;" onclick="clearDraw(3)">🗑</button>
+            <div class="color-dot active-color" id="cd3_black" style="background:#333;" data-canvas="3" data-color="#333" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#FFD93D;" data-canvas="3" data-color="#FFD93D" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#FF6B35;" data-canvas="3" data-color="#FF6B35" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#E74C3C;" data-canvas="3" data-color="#E74C3C" onclick="setDrawColor(this)"></div>
+          </div>
+          <div style="margin-top:5px;"><button class="btn btn-sm btn-yellow" onclick="speak('It is a hot and sunny day!')">🔊 Say it!</button></div>
+        </div>
+        <div style="background:white;border-radius:11px;padding:8px;border:3px dashed #6C3483;">
+          <div style="font-size:10px;font-weight:800;color:#4A148C;margin-bottom:4px;">Draw: 🌬️ windy and foggy day</div>
+          <canvas id="drawCanvas4" class="draw-canvas" width="220" height="70" style="width:100%;"></canvas>
+          <div class="draw-controls">
+            <button class="btn btn-sm" style="background:#E74C3C;color:white;font-size:9px;" onclick="clearDraw(4)">🗑</button>
+            <div class="color-dot active-color" id="cd4_black" style="background:#333;" data-canvas="4" data-color="#333" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#90A4AE;" data-canvas="4" data-color="#90A4AE" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#607D8B;" data-canvas="4" data-color="#607D8B" onclick="setDrawColor(this)"></div>
+            <div class="color-dot" style="background:#6C3483;" data-canvas="4" data-color="#6C3483" onclick="setDrawColor(this)"></div>
+          </div>
+          <div style="margin-top:5px;"><button class="btn btn-sm btn-purple" onclick="speak('It is a windy and foggy day!')">🔊 Say it!</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 5 — GRAMMAR: WEATHER ACTIONS
+══════════════════════════════════════════════════════════ -->
+<div class="page p5" id="p5">
+  <div class="page-header">
+    <span class="header-icon">⚡</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>Weather Actions! 🎒</h1></div>
+    <div class="page-num">5</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-g">⚡ Section 5 · Grammar — Weather Actions</div>
+
+    <!-- ACTION VOCAB -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;">
+      <div class="vcard" style="background:#FFF9C4;border-color:#F9A825;" onclick="speak('Put on sunblock!')">
+        <span class="em">🧴☀️</span>
+        <div class="ph" style="color:#E65100;">Put on sunblock</div>
+      </div>
+      <div class="vcard" style="background:#E8F5E9;border-color:#27AE60;" onclick="speak('Go outside!')">
+        <span class="em">🚪➡️🌳</span>
+        <div class="ph" style="color:#1B5E20;">Go outside</div>
+      </div>
+      <div class="vcard" style="background:#E3F2FD;border-color:#2980B9;" onclick="speak('Wear a raincoat!')">
+        <span class="em">🧥💧</span>
+        <div class="ph" style="color:#1565C0;">Wear a raincoat</div>
+      </div>
+      <div class="vcard" style="background:#E8EAF6;border-color:#5C6BC0;" onclick="speak('Fly a kite!')">
+        <span class="em">🪁🌬️</span>
+        <div class="ph" style="color:#3949AB;">Fly a kite</div>
+      </div>
+      <div class="vcard" style="background:#FCE4EC;border-color:#E74C3C;" onclick="speak('Take an umbrella!')">
+        <span class="em">☂️🌧️</span>
+        <div class="ph" style="color:#B71C1C;">Take an umbrella</div>
+      </div>
+      <div class="vcard" style="background:#F3E5F5;border-color:#9B59B6;" onclick="speak('Stay at home!')">
+        <span class="em">🏠😌</span>
+        <div class="ph" style="color:#6C3483;">Stay at home</div>
+      </div>
+      <div class="vcard" style="background:#E0F7FA;border-color:#26C6DA;" onclick="speak('Drive slowly!')">
+        <span class="em">🚗🐢</span>
+        <div class="ph" style="color:#00838F;">Drive slowly</div>
+      </div>
+      <div class="vcard" style="background:#FFCDD2;border-color:#FF6B35;" onclick="speak('Drive fast!')">
+        <span class="em">🚗💨</span>
+        <div class="ph" style="color:#BF360C;">Drive fast</div>
+      </div>
+    </div>
+
+    <!-- DRAG & DROP — match action to weather -->
+    <div class="exbox" style="background:#E8F5E9;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+        <div class="lbl lbl-s" style="margin:0;">🎯 Match the action to the weather!</div>
+        <span class="score-badge" id="ddScore">Score: 0/5</span>
+      </div>
+
+      <div class="word-bank" id="actionBank" style="border-color:#27AE60;">
+        <div class="drag-item" style="background:#FFF9C4;color:#E65100;" draggable="true" data-word="put on sunblock" ondragstart="dragStart(event)">🧴 put on sunblock</div>
+        <div class="drag-item" style="background:#E3F2FD;color:#1565C0;" draggable="true" data-word="wear a raincoat" ondragstart="dragStart(event)">🧥 wear a raincoat</div>
+        <div class="drag-item" style="background:#F3E5F5;color:#6C3483;" draggable="true" data-word="stay at home" ondragstart="dragStart(event)">🏠 stay at home</div>
+        <div class="drag-item" style="background:#E8EAF6;color:#3949AB;" draggable="true" data-word="fly a kite" ondragstart="dragStart(event)">🪁 fly a kite</div>
+        <div class="drag-item" style="background:#E0F7FA;color:#00838F;" draggable="true" data-word="drive slowly" ondragstart="dragStart(event)">🚗 drive slowly</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;">
+          <span style="font-size:20px;">☀️</span> When it's sunny →
+          <div class="drop-zone" data-answer="put on sunblock" ondragover="event.preventDefault()" ondrop="dropItem(event)" ondragover="allowDrop(event)">drop here</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;">
+          <span style="font-size:20px;">🌧️</span> When it's rainy →
+          <div class="drop-zone" data-answer="wear a raincoat" ondragover="allowDrop(event)" ondrop="dropItem(event)">drop here</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;">
+          <span style="font-size:20px;">⛈️</span> When it's stormy →
+          <div class="drop-zone" data-answer="stay at home" ondragover="allowDrop(event)" ondrop="dropItem(event)">drop here</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;">
+          <span style="font-size:20px;">🌬️</span> When it's windy →
+          <div class="drop-zone" data-answer="fly a kite" ondragover="allowDrop(event)" ondrop="dropItem(event)">drop here</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;">
+          <span style="font-size:20px;">🌫️</span> When it's foggy →
+          <div class="drop-zone" data-answer="drive slowly" ondragover="allowDrop(event)" ondrop="dropItem(event)">drop here</div>
+        </div>
+      </div>
+      <div id="ddFeedback" class="feedback"></div>
+      <div style="margin-top:7px;display:flex;gap:6px;">
+        <button class="btn btn-green btn-sm" onclick="checkDD()">✔ Check All</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetDD()">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- SENTENCE BUILDER -->
+    <div class="exbox" style="background:#F3E5F5;">
+      <div class="lbl lbl-v" style="margin-bottom:7px;">✍️ Complete the sentences!</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:11px;font-weight:700;">1. 🌧️ When it rains, take <input class="blank-input" id="sb1" placeholder="...">.</div>
+        <div style="font-size:11px;font-weight:700;">2. ☀️ When it's hot, put on <input class="blank-input" id="sb2" placeholder="...">.</div>
+        <div style="font-size:11px;font-weight:700;">3. ❄️ When it snows, <input class="blank-input" id="sb3" placeholder="..."> inside!</div>
+        <div style="font-size:11px;font-weight:700;">4. 🌬️ It's windy! Let's <input class="blank-input" id="sb4" placeholder="..."> a kite!</div>
+      </div>
+      <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-purple btn-sm" onclick="checkSB()">✔ Check</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetSB()">↺ Reset</button>
+      </div>
+      <div id="sbFeedback" class="feedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 6 — SHOULD & SHOULDN'T
+══════════════════════════════════════════════════════════ -->
+<div class="page p6" id="p6">
+  <div class="page-header">
+    <span class="header-icon">✅</span>
+    <div><div class="header-sub">Everyone 4 · Unit 1</div><h1>Should & Shouldn't! 🤔</h1></div>
+    <div class="page-num">6</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-s">✅ Section 6 · Should & Shouldn't</div>
+
+    <!-- GRAMMAR BOXES -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div style="background:#E8F5E9;border-radius:12px;padding:9px;border-left:5px solid #27AE60;">
+        <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#1B5E20;margin-bottom:5px;">✅ SHOULD = Good idea!</div>
+        <div style="font-size:11px;font-weight:700;line-height:1.8;">
+          You <span style="background:#27AE60;color:white;border-radius:5px;padding:1px 5px;">should</span> wear a raincoat. ☔<br>
+          She <span style="background:#27AE60;color:white;border-radius:5px;padding:1px 5px;">should</span> take an umbrella. ☂️<br>
+          We <span style="background:#27AE60;color:white;border-radius:5px;padding:1px 5px;">should</span> stay at home. 🏠
+        </div>
+      </div>
+      <div style="background:#FFCDD2;border-radius:12px;padding:9px;border-left:5px solid #E74C3C;">
+        <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#B71C1C;margin-bottom:5px;">❌ SHOULDN'T = Bad idea!</div>
+        <div style="font-size:11px;font-weight:700;line-height:1.8;">
+          You <span style="background:#E74C3C;color:white;border-radius:5px;padding:1px 5px;">shouldn't</span> go outside. 🚫<br>
+          He <span style="background:#E74C3C;color:white;border-radius:5px;padding:1px 5px;">shouldn't</span> drive fast. 🚗<br>
+          They <span style="background:#E74C3C;color:white;border-radius:5px;padding:1px 5px;">shouldn't</span> fly a kite. 🪁
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE SHOULD/SHOULDN'T CARDS -->
+    <div class="exbox" style="background:#E3F2FD;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">🎮 Should or Shouldn't? Click the right answer!</div>
+        <span class="score-badge">Score: <span id="ssScore">0</span>/6</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="shouldGame">
+
+        <!-- Card 1 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">⛈️🌩️</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's stormy! You __ go outside.</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',0,'wrong')">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',0,'right')" data-correct="true">❌ shouldn't</button>
+          </div>
+          <div id="ss0" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">☀️🥵</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's hot! She __ put on sunblock.</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',1,'right')" data-correct="true">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',1,'wrong')">❌ shouldn't</button>
+          </div>
+          <div id="ss1" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">🌫️🚗</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's foggy! He __ drive fast.</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',2,'wrong')">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',2,'right')" data-correct="true">❌ shouldn't</button>
+          </div>
+          <div id="ss2" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">🌧️☂️</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's raining! We __ take umbrellas.</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',3,'right')" data-correct="true">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',3,'wrong')">❌ shouldn't</button>
+          </div>
+          <div id="ss3" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+
+        <!-- Card 5 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">🌬️🪁</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's windy! They __ fly a kite!</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',4,'right')" data-correct="true">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',4,'wrong')">❌ shouldn't</button>
+          </div>
+          <div id="ss4" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+
+        <!-- Card 6 -->
+        <div style="background:white;border-radius:11px;padding:8px;">
+          <div style="font-size:20px;text-align:center;margin-bottom:5px;">❄️🧥</div>
+          <div style="font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;">It's snowy! You __ wear a warm coat.</div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button class="btn btn-sm" style="background:#E8F5E9;color:#1B5E20;" onclick="checkSS(this,'should',5,'right')" data-correct="true">✅ should</button>
+            <button class="btn btn-sm" style="background:#FFCDD2;color:#C62828;" onclick="checkSS(this,'shouldnt',5,'wrong')">❌ shouldn't</button>
+          </div>
+          <div id="ss5" class="feedback" style="font-size:11px;min-height:16px;margin-top:3px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRITE YOUR OWN -->
+    <div class="exbox" style="background:#FFF9C4;">
+      <div class="lbl lbl-o" style="margin-bottom:7px;">✏️ Write your own sentences!</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:11px;font-weight:700;">1. ☀️ When it's hot, you should <input class="blank-input" id="wr1" placeholder="..." style="width:140px;"> .</div>
+        <div style="font-size:11px;font-weight:700;">2. 🌧️ When it rains, you shouldn't <input class="blank-input" id="wr2" placeholder="..." style="width:140px;"> .</div>
+        <div style="font-size:11px;font-weight:700;">3. ❄️ When it snows, you should <input class="blank-input" id="wr3" placeholder="..." style="width:140px;"> .</div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-orange btn-sm" onclick="speakMyAnswers()">🔊 Say My Answers!</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="clearWriting()">🗑 Clear</button>
+      </div>
+    </div>
+
+    <!-- SELF RATING -->
+    <div style="background:linear-gradient(135deg,#27AE60,#1ABC9C);border-radius:13px;padding:10px 14px;text-align:center;color:white;">
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;margin-bottom:6px;">⭐ Rate Yourself!</div>
+      <div id="myStars" style="display:flex;justify-content:center;gap:5px;margin-bottom:5px;">
+        <span class="star" onclick="rateStar(1)">⭐</span>
+        <span class="star" onclick="rateStar(2)">⭐</span>
+        <span class="star" onclick="rateStar(3)">⭐</span>
+        <span class="star" onclick="rateStar(4)">⭐</span>
+        <span class="star" onclick="rateStar(5)">⭐</span>
+      </div>
+      <div id="starMsg" style="font-family:'Fredoka One',cursive;font-size:12px;min-height:18px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+// SPEECH
+// ─────────────────────────────────────────────────────────
+function speak(text, rate=0.85) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=rate;
+  speechSynthesis.speak(u);
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 1: MATCH
+// ─────────────────────────────────────────────────────────
+let selectedPic = null, selectedTxt = null, matchScore1 = 0;
+function matchPic(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-pic-btn').forEach(e => e.classList.remove('selected-match'));
+  el.classList.add('selected-match');
+  selectedPic = el;
+  tryMatch1();
+}
+function matchTxt(el) {
+  if (el.classList.contains('matched-t')) return;
+  document.querySelectorAll('.match-text-btn').forEach(e => e.classList.remove('selected-match-t','wrong-match'));
+  el.classList.add('selected-match-t');
+  selectedTxt = el;
+  tryMatch1();
+}
+function tryMatch1() {
+  if (!selectedPic || !selectedTxt) return;
+  if (selectedPic.dataset.id === selectedTxt.dataset.id) {
+    selectedPic.classList.add('matched'); selectedPic.classList.remove('selected-match');
+    selectedTxt.classList.add('matched-t'); selectedTxt.classList.remove('selected-match-t');
+    matchScore1++; document.getElementById('p1MatchScore').textContent = matchScore1;
+    speak('Correct! Great job!');
+    if (matchScore1 >= 5) { document.getElementById('p1MatchFB').textContent='🏆 All matched! Amazing! 🎉'; document.getElementById('p1MatchFB').style.color='#1B5E20'; }
+  } else {
+    selectedTxt.classList.add('wrong-match');
+    setTimeout(()=>{ selectedTxt.classList.remove('wrong-match','selected-match-t'); selectedTxt=null; },600);
+    speak('Try again!');
+  }
+  selectedPic = null;
+}
+function resetMatch1() {
+  document.querySelectorAll('.match-pic-btn').forEach(e => e.classList.remove('matched','selected-match'));
+  document.querySelectorAll('.match-text-btn').forEach(e => e.classList.remove('matched-t','selected-match-t','wrong-match'));
+  matchScore1 = 0; selectedPic = null; selectedTxt = null;
+  document.getElementById('p1MatchScore').textContent = 0;
+  document.getElementById('p1MatchFB').textContent = '';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 1: WEATHER SCENES
+// ─────────────────────────────────────────────────────────
+const scenes = {
+  rain: { bg:'linear-gradient(180deg,#1E3A5F,#2980B9)', icon:'🌧️', text:"It's raining cats and dogs! 🐱🐶" },
+  snow: { bg:'linear-gradient(180deg,#37474F,#90A4AE)', icon:'❄️⛄', text:"It's snowing! Build a snowman! ⛄" },
+  storm: { bg:'linear-gradient(180deg,#1A1A2E,#4A148C)', icon:'⛈️⚡', text:"Stormy! Stay inside! 🏠" },
+  sun: { bg:'linear-gradient(180deg,#FF6B35,#FFD93D)', icon:'☀️😎', text:"It's sunny and hot! 🌡️" },
+  fog: { bg:'linear-gradient(180deg,#607D8B,#90A4AE)', icon:'🌫️', text:"What a foggy day! Can't see! 😶‍🌫️" }
+};
+function showScene(type) {
+  const s = scenes[type];
+  const el = document.getElementById('weatherScene');
+  el.style.background = s.bg;
+  el.innerHTML = `<span style="font-size:36px;animation:bounce 2s ease-in-out infinite;">${s.icon}</span><span style="font-size:14px;margin-left:10px;color:white;font-family:'Fredoka One',cursive;">${s.text}</span>`;
+  speak(s.text.replace(/[🐱🐶💦❄️⛄⛈️⚡☀️😎🌡️🌫️😶‍🌫️🏠]/g,''));
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 2: INTONATION
+// ─────────────────────────────────────────────────────────
+const intonData = {
+  1: { text: "Oh no... It's raining again. I am so upset.", feel: 'annoyed' },
+  2: { text: "OH WOW! Is that rain?! Amazing!", feel: 'excited' }
+};
+function playIntonation(n) {
+  const d = intonData[n];
+  const rate = d.feel === 'excited' ? 1.1 : 0.8;
+  speak(d.text, rate);
+}
+function checkInton(btn, choice, n) {
+  const correct = intonData[n].feel;
+  const fb = document.getElementById('inton'+n+'Fb');
+  const parent = btn.closest('div[style*="padding:9px"]');
+  parent.querySelectorAll('.btn').forEach(b => { b.style.transform=''; b.style.outline=''; });
+  if (choice === correct) {
+    fb.textContent = '🎉 Correct! ' + (correct==='excited'?'Very excited! 🤩':'Annoyed! 😤');
+    fb.style.color = '#1B5E20';
+    btn.style.outline = '3px solid #27AE60';
+    speak('Correct!');
+  } else {
+    fb.textContent = '❌ Try again! Listen carefully!';
+    fb.style.color = '#C62828';
+    btn.style.outline = '3px solid #E74C3C';
+  }
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 3: CIRCLE WEATHER
+// ─────────────────────────────────────────────────────────
+let circleScore = 0;
+const circleAnswered = [false,false,false,false,false];
+function checkCircle(btn, word, idx, result) {
+  if (circleAnswered[idx]) return;
+  const row = btn.parentElement;
+  if (result === 'right') {
+    btn.style.background = '#C8E6C9'; btn.style.color = '#1B5E20'; btn.style.fontWeight = '900';
+    circleScore++; document.getElementById('circleScore').textContent = circleScore;
+    speak(word + '! Correct!');
+    circleAnswered[idx] = true;
+    if (circleScore >= 5) { document.getElementById('circleFb').textContent='🌟 All correct! You know your weather! 🌈'; document.getElementById('circleFb').style.color='#1B5E20'; }
+  } else {
+    btn.style.background = '#FFCDD2'; btn.style.color = '#C62828';
+    speak('Try again!');
+    setTimeout(()=>{ btn.style.background=''; btn.style.color='#333'; }, 800);
+  }
+}
+function resetCircle() {
+  document.getElementById('circleScore').textContent='0'; circleScore=0;
+  for(let i=0;i<5;i++) circleAnswered[i]=false;
+  document.querySelectorAll('#circleGame .btn').forEach(b=>{ b.style.background=''; b.style.color='#333'; });
+  document.getElementById('circleFb').textContent='';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 4: CONVERSATIONS
+// ─────────────────────────────────────────────────────────
+function checkConv1() {
+  const a = document.getElementById('conv1a').value.trim().toLowerCase();
+  const b = document.getElementById('conv1b').value.trim().toLowerCase();
+  const fb = document.getElementById('conv1Fb');
+  const aOk = a.includes('rain') || a.includes('pour');
+  const bOk = b.includes('cold') || b.includes('freez');
+  if (aOk && bOk) { fb.textContent='✅ Perfect!'; fb.style.color='#1B5E20'; speak('Perfect!'); }
+  else if (aOk || bOk) { fb.textContent='👍 Almost! Check again.'; fb.style.color='#E65100'; }
+  else { fb.textContent='❌ Look at the message again!'; fb.style.color='#C62828'; }
+}
+function checkTF(btn, correct, fbId) {
+  const isCorrect = btn.dataset.correct === 'true';
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    fb.textContent = '✅ Correct! They did NOT go to the park!'; fb.style.color = '#1B5E20';
+    btn.style.outline='3px solid #27AE60'; speak('Correct! False!');
+  } else {
+    fb.textContent = '❌ Try again!'; fb.style.color = '#C62828';
+    btn.style.background='#FFCDD2';
+    setTimeout(()=>{ btn.style.background=''; }, 800);
+  }
+}
+function checkMCQ(btn, choice, fbId) {
+  const isCorrect = btn.dataset.correct === 'true';
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    fb.textContent='✅ Correct! Build a snowman! ⛄'; fb.style.color='#1B5E20';
+    btn.style.outline='3px solid #27AE60'; speak('Correct! Build a snowman!');
+  } else {
+    fb.textContent='❌ Look at the message again!'; fb.style.color='#C62828';
+    btn.style.background='#FFCDD2';
+    setTimeout(()=>{ btn.style.background=''; }, 800);
+  }
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 4: DRAW CANVASES (multiple)
+// ─────────────────────────────────────────────────────────
+const canvases = {};
+const drawColors = {1:'#333',2:'#333',3:'#333',4:'#333'};
+let drawingOn = null;
+[1,2,3,4].forEach(n => {
+  const c = document.getElementById('drawCanvas'+n);
+  const ctx = c.getContext('2d');
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  canvases[n] = {ctx, isDrawing: false};
+  c.addEventListener('mousedown', e => { canvases[n].isDrawing=true; const r=c.getBoundingClientRect(); ctx.beginPath(); ctx.moveTo((e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height)); drawingOn=n; });
+  c.addEventListener('mousemove', e => { if(!canvases[n].isDrawing)return; const r=c.getBoundingClientRect(); ctx.lineTo((e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height)); ctx.stroke(); });
+  c.addEventListener('mouseup', ()=>{ canvases[n].isDrawing=false; });
+  c.addEventListener('mouseleave', ()=>{ canvases[n].isDrawing=false; });
+  c.addEventListener('touchstart', e=>{ e.preventDefault(); canvases[n].isDrawing=true; const r=c.getBoundingClientRect(); const t=e.touches[0]; ctx.beginPath(); ctx.moveTo((t.clientX-r.left)*(c.width/r.width),(t.clientY-r.top)*(c.height/r.height)); }, {passive:false});
+  c.addEventListener('touchmove', e=>{ e.preventDefault(); if(!canvases[n].isDrawing)return; const r=c.getBoundingClientRect(); const t=e.touches[0]; ctx.lineTo((t.clientX-r.left)*(c.width/r.width),(t.clientY-r.top)*(c.height/r.height)); ctx.stroke(); }, {passive:false});
+  c.addEventListener('touchend', ()=>{ canvases[n].isDrawing=false; });
+});
+function clearDraw(n) { const c=document.getElementById('drawCanvas'+n); canvases[n].ctx.clearRect(0,0,c.width,c.height); }
+function setDrawColor(dot) {
+  const n = parseInt(dot.dataset.canvas);
+  const color = dot.dataset.color;
+  drawColors[n] = color;
+  canvases[n].ctx.strokeStyle = color;
+  document.querySelectorAll(`[data-canvas="${n}"]`).forEach(d => d.classList.remove('active-color'));
+  dot.classList.add('active-color');
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 5: DRAG & DROP
+// ─────────────────────────────────────────────────────────
+let draggedItem = null;
+function dragStart(e) { draggedItem = e.target; e.target.classList.add('dragging'); e.dataTransfer.setData('text', e.target.dataset.word); }
+document.addEventListener('dragend', e=>{ if(e.target.classList) e.target.classList.remove('dragging'); });
+function allowDrop(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function dropItem(e) {
+  e.preventDefault();
+  const zone = e.currentTarget;
+  zone.classList.remove('drag-over');
+  const word = e.dataTransfer.getData('text');
+  zone.textContent = word;
+  zone.classList.add('filled');
+  zone.dataset.dropped = word;
+  if (draggedItem) { draggedItem.style.opacity='0.4'; draggedItem.style.pointerEvents='none'; }
+}
+function checkDD() {
+  const zones = document.querySelectorAll('#p5 .drop-zone');
+  let score = 0;
+  zones.forEach(z => {
+    z.classList.remove('correct','wrong');
+    if (!z.dataset.dropped) return;
+    if (z.dataset.dropped === z.dataset.answer) { z.classList.add('correct'); score++; }
+    else { z.classList.add('wrong'); }
+  });
+  document.getElementById('ddScore').textContent = `Score: ${score}/5`;
+  const fb = document.getElementById('ddFeedback');
+  if (score===5) { fb.textContent='🏆 Perfect! You know what to do in every weather! 🌈'; fb.style.color='#1B5E20'; speak('Perfect!'); }
+  else { fb.textContent=`${score}/5 correct. Look at the red ones!`; fb.style.color='#C62828'; }
+}
+function resetDD() {
+  document.querySelectorAll('#p5 .drop-zone').forEach(z=>{ z.textContent='drop here'; z.classList.remove('filled','correct','wrong'); delete z.dataset.dropped; });
+  document.querySelectorAll('#actionBank .drag-item').forEach(d=>{ d.style.opacity=''; d.style.pointerEvents=''; });
+  document.getElementById('ddFeedback').textContent='';
+  document.getElementById('ddScore').textContent='Score: 0/5';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 5: SENTENCE BUILDER
+// ─────────────────────────────────────────────────────────
+function checkSB() {
+  const answers = [
+    {id:'sb1', correct:['an umbrella','umbrella','the umbrella']},
+    {id:'sb2', correct:['sunblock','sunscreen']},
+    {id:'sb3', correct:['stay','stay home','stay inside']},
+    {id:'sb4', correct:['fly','fly a']}
+  ];
+  let score=0;
+  answers.forEach(({id,correct})=>{
+    const el=document.getElementById(id);
+    const val=el.value.trim().toLowerCase();
+    el.classList.remove('correct','wrong');
+    if(correct.some(c=>val.includes(c))){ el.classList.add('correct'); score++; }
+    else if(val){ el.classList.add('wrong'); }
+  });
+  const fb=document.getElementById('sbFeedback');
+  if(score===4){ fb.textContent='🌟 Excellent! All correct!'; fb.style.color='#1B5E20'; speak('Excellent!'); }
+  else { fb.textContent=`${score}/4 correct. Check the red ones!`; fb.style.color='#C62828'; }
+}
+function resetSB() {
+  ['sb1','sb2','sb3','sb4'].forEach(id=>{ const e=document.getElementById(id); e.value=''; e.classList.remove('correct','wrong'); });
+  document.getElementById('sbFeedback').textContent='';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 6: SHOULD/SHOULDN'T
+// ─────────────────────────────────────────────────────────
+const ssAnswered = [false,false,false,false,false,false];
+let ssScore = 0;
+function checkSS(btn, choice, idx, result) {
+  if (ssAnswered[idx]) return;
+  const fb = document.getElementById('ss'+idx);
+  if (result === 'right') {
+    fb.textContent = '✅ Correct! 🎉'; fb.style.color='#1B5E20';
+    btn.style.outline = '3px solid #27AE60';
+    ssScore++; document.getElementById('ssScore').textContent = ssScore;
+    ssAnswered[idx] = true;
+    speak('Correct!');
+  } else {
+    fb.textContent = '❌ Try again!'; fb.style.color='#C62828';
+    btn.style.background='#FFCDD2';
+    setTimeout(()=>{ btn.style.background=''; fb.textContent=''; }, 900);
+  }
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 6: WRITE & SPEAK
+// ─────────────────────────────────────────────────────────
+function speakMyAnswers() {
+  const a1 = document.getElementById('wr1').value||'something';
+  const a2 = document.getElementById('wr2').value||'something';
+  const a3 = document.getElementById('wr3').value||'something';
+  speak(`When it's hot, you should ${a1}. When it rains, you shouldn't ${a2}. When it snows, you should ${a3}.`, 0.85);
+}
+function clearWriting() {
+  ['wr1','wr2','wr3'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 6: STAR RATING
+// ─────────────────────────────────────────────────────────
+const ratingMsgs = ['','Keep trying! 💪','Good job! 👍','Well done! 👏','Excellent! 🌟','Perfect! 🏆'];
+function rateStar(n) {
+  document.querySelectorAll('#myStars .star').forEach((s,i)=>s.textContent=i<n?'🌟':'⭐');
+  document.getElementById('starMsg').textContent=ratingMsgs[n];
+  speak(ratingMsgs[n].replace(/[💪👍👏🌟🏆]/g,''), 1);
+}
+
+// ─────────────────────────────────────────────────────────
+// NAV SMOOTH SCROLL
+// ─────────────────────────────────────────────────────────
+document.querySelectorAll('.nav-bar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
